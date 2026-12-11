@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the BTC tomorrow one-line call entry to the required output locations.
+"""Write the BTC tomorrow one-line call entry to the required output location.
 
 Deterministic: writes the same constant sentence on every run.
 """
@@ -25,9 +25,9 @@ def _normalize(text: str) -> str:
 def main() -> None:
     text = _normalize(ENTRY)
 
-    for path in (Path("/output/entry.txt"), Path("out/entry.txt")):
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding="utf-8")
+    path = Path("/output/entry.txt")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
 
 
 if __name__ == "__main__":
